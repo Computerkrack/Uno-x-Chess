@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="classic">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,19 +13,37 @@
     <script src="game.js" defer></script>
   </head>
   <body>
-    <main class="game">
+    <main id="game" class="game">
       <header class="game-header">
         <div>
           <h1>Uno x Chess</h1>
           <p>Draw a card, then make your moves.</p>
         </div>
-        <label class="variant-setting" for="variant">
-          Plus-card variant
-          <select id="variant">
-            <option value="A">Variant A — draw again (default)</option>
-            <option value="B">Variant B — turn ends</option>
-          </select>
-        </label>
+        <details class="settings">
+          <summary aria-label="Game settings">Settings</summary>
+          <div class="settings-panel">
+            <label class="setting" for="variant">
+              Plus-card variant
+              <select id="variant">
+                <option value="A">Variant A — draw again</option>
+                <option value="B">Variant B — turn ends</option>
+              </select>
+            </label>
+            <label class="setting" for="theme">
+              Board theme
+              <select id="theme">
+                <option value="classic">Classic</option>
+                <option value="forest">Forest</option>
+                <option value="midnight">Midnight</option>
+              </select>
+            </label>
+            <label class="toggle-setting" for="rotate-interface">
+              <input id="rotate-interface" type="checkbox">
+              Rotate interface between turns
+            </label>
+            <p class="settings-hint">Turn rotation is useful when players sit opposite each other.</p>
+          </div>
+        </details>
       </header>
 
       <section class="play-area" aria-label="Game board and controls">
@@ -34,6 +52,16 @@
           <p id="status" class="status" aria-live="polite"></p>
           <p id="move-count" class="move-count"></p>
           <button id="draw-card" class="draw-button" type="button">Draw a card</button>
+          <section class="holdings" aria-label="Plus-card holding areas">
+            <div class="holding">
+              <h2>White stash</h2>
+              <div id="white-holding" class="holding-cards" aria-label="White player's plus cards"></div>
+            </div>
+            <div class="holding">
+              <h2>Black stash</h2>
+              <div id="black-holding" class="holding-cards" aria-label="Black player's plus cards"></div>
+            </div>
+          </section>
           <section class="latest-card-section" aria-label="Most recently pulled card">
             <h2>Latest pull</h2>
             <div id="latest-card" class="latest-card empty">No cards pulled yet</div>
@@ -45,16 +73,6 @@
         </aside>
       </section>
 
-      <section class="holdings" aria-label="Plus-card holding areas">
-        <div class="holding">
-          <h2>White plus cards</h2>
-          <div id="white-holding" class="holding-cards" aria-label="White player's plus cards"></div>
-        </div>
-        <div class="holding">
-          <h2>Black plus cards</h2>
-          <div id="black-holding" class="holding-cards" aria-label="Black player's plus cards"></div>
-        </div>
-      </section>
       <p class="rules-link"><a href="rules.md">Read the rules and open questions</a></p>
     </main>
   </body>

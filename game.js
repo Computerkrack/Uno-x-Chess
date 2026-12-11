@@ -9,6 +9,7 @@ const pieceSymbols = {
 const pieceNames = {
   k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn",
 };
+const gameElement = document.querySelector("#game");
 const boardElement = document.querySelector("#board");
 const statusElement = document.querySelector("#status");
 const moveCountElement = document.querySelector("#move-count");
@@ -16,10 +17,20 @@ const drawButton = document.querySelector("#draw-card");
 const latestCardElement = document.querySelector("#latest-card");
 const pulledCardsElement = document.querySelector("#pulled-cards");
 const variantElement = document.querySelector("#variant");
+const themeElement = document.querySelector("#theme");
+const rotateInterfaceElement = document.querySelector("#rotate-interface");
 const holdings = {
   w: document.querySelector("#white-holding"),
   b: document.querySelector("#black-holding"),
 };
+
+const savedTheme = localStorage.getItem("uno-chess-theme");
+if (["classic", "forest", "midnight"].includes(savedTheme)) {
+  themeElement.value = savedTheme;
+}
+const savedVariant = localStorage.getItem("uno-chess-variant");
+if (["A", "B"].includes(savedVariant)) variantElement.value = savedVariant;
+rotateInterfaceElement.checked = localStorage.getItem("uno-chess-rotate-interface") === "true";
 
 let deck = makeDeck();
 let pulledCards = [];
@@ -149,14 +160,18 @@ function renderHoldings() {
     const area = holdings[player];
     area.replaceChildren();
     for (const card of plusCards[player]) {
+      const usable = player === currentPlayer
+        && canUseUpgrade(card)
+        && activeMoves > 0
+        && !gameOver;
       const button = document.createElement("button");
       button.type = "button";
-      button.className = `card-chip holding-card ${cardClass(card)}`;
+      button.className = `card-chip holding-card ${cardClass(card)}${usable ? " usable" : ""}`;
       button.textContent = cardLabel(card);
-      button.disabled = player !== currentPlayer || !canUseUpgrade(card) || activeMoves <= 0 || gameOver;
+      button.disabled = !usable;
       button.setAttribute(
         "aria-label",
-        `${cardLabel(card)}${button.disabled ? "" : ", use as a move upgrade"}`,
+        `${cardLabel(card)}${usable ? ", available as a move upgrade" : ""}`,
       );
       button.addEventListener("click", () => useUpgrade(card));
       area.append(button);
@@ -185,6 +200,11 @@ function renderStatus() {
 }
 
 function render() {
+  document.documentElement.dataset.theme = themeElement.value;
+  gameElement.classList.toggle(
+    "rotated",
+    rotateInterfaceElement.checked && currentPlayer === "b",
+  );
   renderBoard();
   renderPulledCards();
   renderStatus();
@@ -348,6 +368,17 @@ function selectSquare(squareName) {
 }
 
 drawButton.addEventListener("click", drawCard);
-variantElement.addEventListener("change", renderStatus);
+variantElement.addEventListener("change", () => {
+  localStorage.setItem("uno-chess-variant", variantElement.value);
+  renderStatus();
+});
+themeElement.addEventListener("change", () => {
+  localStorage.setItem("uno-chess-theme", themeElement.value);
+  render();
+});
+rotateInterfaceElement.addEventListener("change", () => {
+  localStorage.setItem("uno-chess-rotate-interface", String(rotateInterfaceElement.checked));
+  render();
+});
 assignPieceIds();
 render();
