@@ -6,7 +6,7 @@ The live game is hosted on [GitHub Pages](https://computerkrack.github.io/Uno-x-
 
 To run it locally, open `index.html` in a modern browser. The game uses chess.js 0.10.3 from cdnjs, so an internet connection is needed to load the chess rules library. There is no build step or package installation.
 
-Choose Variant A or Variant B from the setting at the top of the page. Variant A is the default. Tap or click **Draw a card** to begin; select a highlighted chess piece and then one of its highlighted destinations to move it. The pulled-cards stack and both plus-card holding areas are visible below the board and controls.
+Open **Settings** to choose the plus-card variant and board theme, or enable interface rotation for players sitting opposite each other. These preferences are saved in the browser. Tap or click **Draw a card** to begin; select a highlighted chess piece and then one of its highlighted destinations to move it. Available +2 and +4 upgrades are highlighted in the plus-card stashes beside the board.
 
 ## Rules still to define
 
