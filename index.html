@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Uno x Chess</title>
+    <link rel="stylesheet" href="style.css">
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"
+      integrity="sha384-aH7F59TKSh8OEAivbclch9UUnWn/Uy8AQlYYKzpVaQkAp8W6IF2VocW/knEeRwT0"
+      crossorigin="anonymous"
+    ></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game">
+      <header class="game-header">
+        <div>
+          <h1>Uno x Chess</h1>
+          <p>Draw a card, then make your moves.</p>
+        </div>
+        <label class="variant-setting" for="variant">
+          Plus-card variant
+          <select id="variant">
+            <option value="A">Variant A — draw again (default)</option>
+            <option value="B">Variant B — turn ends</option>
+          </select>
+        </label>
+      </header>
+
+      <section class="play-area" aria-label="Game board and controls">
+        <div id="board" class="board" role="grid" aria-label="Chess board"></div>
+        <aside class="game-controls">
+          <p id="status" class="status" aria-live="polite"></p>
+          <p id="move-count" class="move-count"></p>
+          <button id="draw-card" class="draw-button" type="button">Draw a card</button>
+          <section class="latest-card-section" aria-label="Most recently pulled card">
+            <h2>Latest pull</h2>
+            <div id="latest-card" class="latest-card empty">No cards pulled yet</div>
+          </section>
+          <section class="pulled-section" aria-label="Pulled cards">
+            <h2>Pulled-cards stack</h2>
+            <div id="pulled-cards" class="pulled-cards" aria-live="polite"></div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="holdings" aria-label="Plus-card holding areas">
+        <div class="holding">
+          <h2>White plus cards</h2>
+          <div id="white-holding" class="holding-cards" aria-label="White player's plus cards"></div>
+        </div>
+        <div class="holding">
+          <h2>Black plus cards</h2>
+          <div id="black-holding" class="holding-cards" aria-label="Black player's plus cards"></div>
+        </div>
+      </section>
+      <p class="rules-link"><a href="rules.md">Read the rules and open questions</a></p>
+    </main>
+  </body>
+</html>
